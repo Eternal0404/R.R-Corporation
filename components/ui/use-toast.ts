@@ -11,6 +11,7 @@ type ToasterToast = ToastProps & {
   title?: React.ReactNode;
   description?: React.ReactNode;
   action?: ToastActionElement;
+  date?: Date;
 };
 
 const actionTypes = {
@@ -91,8 +92,8 @@ export const reducer = (state: State, action: Action): State => {
       if (toastId) {
         addToRemoveQueue(toastId);
       } else {
-        state.toasts.forEach((toastId) => {
-          addToRemoveQueue(toastId);
+        state.toasts.forEach((t) => {
+          addToRemoveQueue(t.id);
         });
       }
 

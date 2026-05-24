@@ -6,11 +6,8 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import {
   Package,
-  MapPin,
-  Clock,
   CheckCircle,
   ArrowLeft,
-  FileText,
   Minus,
   Plus,
   ShoppingCart,
@@ -124,13 +121,9 @@ export default function ProductDetailPage() {
       <div className="mx-auto max-w-7xl px-4 lg:px-8">
         {/* Breadcrumb */}
         <nav className="mb-6 flex items-center gap-2 text-sm text-gray-500">
-          <Link href="/" className="hover:text-primary">
-            Home
-          </Link>
+          <Link href="/" className="hover:text-primary">Home</Link>
           <span>/</span>
-          <Link href="/products" className="hover:text-primary">
-            Products
-          </Link>
+          <Link href="/products" className="hover:text-primary">Products</Link>
           <span>/</span>
           <span className="text-gray-900">{product.name}</span>
         </nav>
@@ -148,10 +141,7 @@ export default function ProductDetailPage() {
                 {/* Product Image */}
                 <div className="relative">
                   <img
-                    src={
-                      product.image_url ||
-                      "https://picsum.photos/seed/product/800/600"
-                    }
+                    src={product.image_url || "https://picsum.photos/seed/product/800/600"}
                     alt={product.name}
                     className="aspect-square w-full rounded-xl object-cover"
                   />
@@ -169,173 +159,136 @@ export default function ProductDetailPage() {
                       <span className="rounded-full bg-primary/10 px-3 py-1 text-sm font-medium text-primary">
                         {product.brand}
                       </span>
-                      <span
-                        className={`rounded-full px-3 py-1 text-sm font-medium ${getStockStatusColor(
-                          stockStatus
-                        )}`}
-                      >
+                      <span className={`rounded-full px-3 py-1 text-sm font-medium ${getStockStatusColor(stockStatus)}`}>
                         {getStockStatusLabel(stockStatus)}
                       </span>
                     </div>
-                    <h1 className="text-3xl font-bold text-gray-900">
-                      {product.name}
-                    </h1>
+                    <h1 className="text-3xl font-bold text-gray-900">{product.name}</h1>
                     <p className="mt-2 text-sm text-gray-500">
-                      SKU: {product.sku || "N/A"} • Pack Size:{" "}
-                      {product.pack_size} • Unit: {product.unit}
+                      SKU: {product.sku || "N/A"} - Pack Size: {product.pack_size} - Unit: {product.unit}
                     </p>
                   </div>
 
-                  <p className="text-lg text-gray-700">
-                    {product.short_description}
-                  </p>
+                  <p className="text-lg text-gray-700">{product.short_description}</p>
 
                   <div className="space-y-3">
                     <div className="flex items-center gap-2">
                       <CheckCircle className="h-5 w-5 text-green-500" />
-                      <span className="text-sm">
-                        Min. Order Qty: {product.min_order_qty} {product.unit}
-                      </span>
+                      <span className="text-sm">Min. Order Qty: {product.min_order_qty} {product.unit}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Package className="h-5 w-5 text-blue-500" />
-                      <span className="text-sm">
-                        Available Stock: {product.stock_quantity} {product.unit}s
-                      </span>
+                      <span className="text-sm">Available Stock: {product.stock_quantity} {product.unit}s</span>
                     </div>
-{product.price && (
+                    {product.price && (
                       <div className="flex items-center gap-2">
                         <span className="text-lg font-semibold text-primary">
                           {formatCurrency(product.price)} per {product.unit}
                         </span>
                       </div>
                     )}
+                  </div>
 
-                    <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm font-medium text-gray-700">Qty:</span>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-medium text-gray-700">Qty:</span>
-                        <div className="flex items-center gap-2">
-                          <button
-                            onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-all hover:bg-gray-50 hover:border-primary hover:text-primary"
-                          >
-                            <Minus className="h-4 w-4" />
-                          </button>
-                          <span className="w-12 text-center text-base font-medium">
-                            {quantity}
-                          </span>
-                          <button
-                            onClick={() => setQuantity(quantity + 1)}
-                            className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-all hover:bg-gray-50 hover:border-primary hover:text-primary"
-                          >
-                            <Plus className="h-4 w-4" />
-                          </button>
-                        </div>
+                        <button
+                          onClick={() => setQuantity(Math.max(1, quantity - 1))}
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-all hover:bg-gray-50 hover:border-primary hover:text-primary"
+                        >
+                          <Minus className="h-4 w-4" />
+                        </button>
+                        <span className="w-12 text-center text-base font-medium">{quantity}</span>
+                        <button
+                          onClick={() => setQuantity(quantity + 1)}
+                          className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-all hover:bg-gray-50 hover:border-primary hover:text-primary"
+                        >
+                          <Plus className="h-4 w-4" />
+                        </button>
                       </div>
                     </div>
+                  </div>
 
-                    <div className="flex flex-col gap-3 sm:flex-row">
-                      <button
-                        onClick={() => {
-                          addToCart(product, quantity);
-                          toast({
-                            title: "Added to Cart",
-                            description: `${product.name} x${quantity} added to your cart`,
-                            variant: "success",
-                          });
-                        }}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary py-3 text-base font-semibold text-white shadow transition-all hover:bg-primary/90"
-                      >
-                        <ShoppingCart className="h-5 w-5" />
-                        Add to Cart
-                      </button>
-                      <button
-                        onClick={() => {
-                          addToCart(product, quantity);
-                          router.push("/checkout");
-                        }}
-                        className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-accent to-amber-500 py-3 text-base font-semibold text-accent-foreground shadow transition-all hover:scale-[1.02] hover:shadow-lg"
-                      >
-                        <ShoppingBag className="h-5 w-5" />
-                        Buy Now
-                      </button>
-                    </div>
-
-                    <Link
-                      href={`/inquiry?product=${product.id}`}
-                      className="block w-full rounded-lg border border-accent py-3 text-center text-base font-semibold text-accent-foreground transition-all hover:bg-accent/10"
+                  <div className="flex flex-col gap-3 sm:flex-row">
+                    <button
+                      onClick={() => {
+                        addToCart(product, quantity);
+                        toast({ title: "Added to Cart", description: `${product.name} x${quantity} added to your cart`, variant: "success" });
+                      }}
+                      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary py-3 text-base font-semibold text-white shadow transition-all hover:bg-primary/90"
                     >
-                      Request Quote for This Product
-                    </Link>
+                      <ShoppingCart className="h-5 w-5" />
+                      Add to Cart
+                    </button>
+                    <button
+                      onClick={() => {
+                        addToCart(product, quantity);
+                        router.push("/checkout");
+                      }}
+                      className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-accent to-amber-500 py-3 text-base font-semibold text-accent-foreground shadow transition-all hover:scale-[1.02] hover:shadow-lg"
+                    >
+                      <ShoppingBag className="h-5 w-5" />
+                      Buy Now
+                    </button>
+                  </div>
+
+                  <Link
+                    href={`/inquiry?product=${product.id}`}
+                    className="block w-full rounded-lg border border-accent py-3 text-center text-base font-semibold text-accent-foreground transition-all hover:bg-accent/10"
+                  >
+                    Request Quote for This Product
+                  </Link>
                 </div>
               </div>
 
               {/* Tabs */}
               <div className="mt-8 border-t pt-8">
                 <div className="mb-6 flex gap-4 border-b">
-                  {["overview", "specs", "applications", "certifications"].map(
-                    (tab) => (
-                      <button
-                        key={tab}
-                        onClick={() =>
-                          setActiveTab(
-                            tab as "overview" | "specs" | "applications" | "certifications"
-                          )
-                        }
-                        className={`relative pb-4 text-sm font-medium capitalize transition-colors ${
-                          activeTab === tab
-                            ? "border-b-2 border-primary text-primary"
-                            : "text-gray-500 hover:text-gray-700"
-                        }`}
-                      >
-                        {tab}
-                      </button>
-                    )
-                  )}
+                  {["overview", "specs", "applications", "certifications"].map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => setActiveTab(tab as typeof activeTab)}
+                      className={`relative pb-4 text-sm font-medium capitalize transition-colors ${activeTab === tab ? "border-b-2 border-primary text-primary" : "text-gray-500 hover:text-gray-700"}`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
                 </div>
 
                 {activeTab === "overview" && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="prose max-w-none"
-                  >
-                    <p className="text-gray-700">{product.full_description}</p>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    <h3 className="mb-4 text-lg font-semibold">Product Overview</h3>
+                    <p className="text-gray-600">{product.full_description || product.short_description}</p>
                   </motion.div>
                 )}
 
                 {activeTab === "specs" && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                  >
-                    <table className="w-full">
-                      <tbody>
-                        {Object.entries(product.specifications || {}).map(
-                          ([key, value]) => (
-                            <tr key={key} className="border-b">
-                              <td className="py-3 pr-4 font-medium text-gray-700">
-                                {key}
-                              </td>
-                              <td className="py-3 text-gray-600">{value}</td>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    <h3 className="mb-4 text-lg font-semibold">Specifications</h3>
+                    <div className="overflow-hidden rounded-lg border">
+                      <table className="min-w-full divide-y divide-gray-200">
+                        <tbody className="divide-y divide-gray-200">
+                          {product.specifications && Object.entries(product.specifications).map(([key, value]) => (
+                            <tr key={key}>
+                              <td className="bg-gray-50 px-4 py-3 text-sm font-medium text-gray-700">{key}</td>
+                              <td className="px-4 py-3 text-sm text-gray-600">{String(value)}</td>
                             </tr>
-                          )
-                        )}
-                      </tbody>
-                    </table>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </motion.div>
                 )}
 
                 {activeTab === "applications" && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                  >
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    <h3 className="mb-4 text-lg font-semibold">Applications</h3>
                     <ul className="space-y-2">
-                      {(product.applications || []).map((app) => (
-                        <li key={app} className="flex items-center gap-2">
-                          <CheckCircle className="h-5 w-5 text-green-500" />
-                          <span className="text-gray-700">{app}</span>
+                      {product.applications?.map((app, index) => (
+                        <li key={index} className="flex items-center gap-2 text-gray-600">
+                          <CheckCircle className="h-4 w-4 text-green-500" />
+                          {app}
                         </li>
                       ))}
                     </ul>
@@ -343,18 +296,15 @@ export default function ProductDetailPage() {
                 )}
 
                 {activeTab === "certifications" && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                  >
-                    <ul className="space-y-2">
-                      {(product.certifications || []).map((cert) => (
-                        <li key={cert} className="flex items-center gap-2">
-                          <CheckCircle className="h-5 w-5 text-primary" />
-                          <span className="text-gray-700">{cert}</span>
-                        </li>
+                  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                    <h3 className="mb-4 text-lg font-semibold">Certifications</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {product.certifications?.map((cert, index) => (
+                        <span key={index} className="rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+                          {cert}
+                        </span>
                       ))}
-                    </ul>
+                    </div>
                   </motion.div>
                 )}
               </div>
@@ -363,9 +313,7 @@ export default function ProductDetailPage() {
             {/* Related Products */}
             {relatedProducts.length > 0 && (
               <div className="mt-8">
-                <h2 className="mb-6 text-2xl font-bold text-gray-900">
-                  Related Products
-                </h2>
+                <h2 className="mb-6 text-2xl font-bold text-gray-900">Related Products</h2>
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                   {relatedProducts.map((relProduct) => (
                     <Link
@@ -374,19 +322,12 @@ export default function ProductDetailPage() {
                       className="group rounded-xl bg-white p-4 shadow-lg transition-all hover:-translate-y-1 hover:shadow-xl"
                     >
                       <img
-                        src={
-                          relProduct.image_url ||
-                          "https://picsum.photos/seed/prod/400/300"
-                        }
+                        src={relProduct.image_url || "https://picsum.photos/seed/prod/400/300"}
                         alt={relProduct.name}
                         className="mb-4 aspect-square w-full rounded-lg object-cover"
                       />
-                      <h3 className="font-semibold text-gray-900 group-hover:text-primary">
-                        {relProduct.name}
-                      </h3>
-                      <p className="text-sm text-gray-500">
-                        {relProduct.pack_size}
-                      </p>
+                      <h3 className="font-semibold text-gray-900 group-hover:text-primary">{relProduct.name}</h3>
+                      <p className="text-sm text-gray-500">{relProduct.pack_size}</p>
                     </Link>
                   ))}
                 </div>

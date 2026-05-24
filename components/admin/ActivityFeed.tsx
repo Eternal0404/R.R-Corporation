@@ -19,7 +19,7 @@ export type ActivityType =
   | "order_delivered"
   | "low_stock";
 
-interface Activity {
+export interface Activity {
   id: string;
   type: ActivityType;
   title: string;

@@ -362,10 +362,11 @@ function findBestMatch(userInput: string): string {
   
   for (const [key, data] of Object.entries(knowledgeBase)) {
     if (key === 'greeting') continue;
-    if ('keywords' in data && Array.isArray(data.keywords)) {
-      for (const keyword of data.keywords) {
+    const kbData = data as { keywords?: string[]; response?: string };
+    if ('keywords' in kbData && Array.isArray(kbData.keywords) && kbData.response) {
+      for (const keyword of kbData.keywords) {
         if (input.includes(keyword.toLowerCase())) {
-          return data.response;
+          return kbData.response;
         }
       }
     }

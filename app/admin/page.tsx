@@ -276,6 +276,7 @@ export default function AdminDashboard() {
     const { key, direction } = sortConfig;
     const aVal = a[key as keyof Order];
     const bVal = b[key as keyof Order];
+    if (aVal == null || bVal == null) return 0;
     if (aVal < bVal) return direction === "asc" ? -1 : 1;
     if (aVal > bVal) return direction === "asc" ? 1 : -1;
     return 0;

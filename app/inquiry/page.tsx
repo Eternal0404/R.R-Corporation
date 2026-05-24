@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 import { useToast } from "@/components/ui/use-toast";
@@ -10,7 +10,7 @@ import type { Product } from "@/types";
 
 const steps = ["Personal Info", "Product Selection", "Review & Submit"];
 
-export default function InquiryPage() {
+function InquiryContent() {
   const { toast } = useToast();
   const searchParams = useSearchParams();
   const preselectedProduct = searchParams.get("product");
@@ -37,7 +37,7 @@ export default function InquiryPage() {
         .from("products")
         .select("id, name, pack_size, unit, min_order_qty")
         .eq("is_active", true);
-      setProducts(data || []);
+      setProducts((data || []) as Product[]);
 
       if (preselectedProduct) {
         setSelectedProducts([{ product_id: preselectedProduct, quantity: 1 }]);
@@ -413,5 +413,13 @@ export default function InquiryPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function InquiryPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-50" />}>
+      <InquiryContent />
+    </Suspense>
   );
 }

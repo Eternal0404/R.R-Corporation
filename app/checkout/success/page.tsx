@@ -1,11 +1,12 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { CheckCircle, ArrowRight, Package } from "lucide-react";
 
-export default function CheckoutSuccessPage() {
+function OrderContent() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get("order") || "Unknown";
 
@@ -75,5 +76,13 @@ export default function CheckoutSuccessPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function CheckoutSuccessPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-gray-50 pt-20" />}>
+      <OrderContent />
+    </Suspense>
   );
 }

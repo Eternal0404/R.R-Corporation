@@ -167,8 +167,8 @@ export default function AdminCustomersPage() {
   const filteredCustomers = customers.filter((c) => {
     return (
       searchQuery === "" ||
-      c.contact_person.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      c.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      c.contact_person?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      c.email?.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.company_name?.toLowerCase().includes(searchQuery.toLowerCase())
     );
   });

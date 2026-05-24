@@ -68,7 +68,7 @@ export default function AdminOrdersPage() {
       .from("products")
       .select("id, name, pack_size, price")
       .eq("is_active", true);
-    setProducts(data || []);
+    setProducts((data || []) as Product[]);
   }
 
   async function updateStatus(orderId: string, newStatus: string) {

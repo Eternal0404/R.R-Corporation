@@ -10,7 +10,7 @@ import { CartDrawer } from "@/components/products/CartDrawer";
 import { AuthProvider } from "@/lib/supabase-auth";
 import Script from "next/script";
 
-const ChatBot = dynamic(() => import("@/components/ai/ChatBot"), { ssr: false });
+const ChatBot = dynamic<{ placeholder?: string }>(() => import("@/components/ai/ChatBot").then(m => ({ default: m.ChatBot })), { ssr: false });
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -33,10 +33,6 @@ export const metadata: Metadata = {
     description: "Premium food-grade chemicals for industrial applications. CEO: MD Belal Hossain",
     type: "website",
     siteName: "R.R Corporation",
-  },
-  creator: {
-    name: "MD Belal Hossain",
-    role: "CEO",
   },
 };
 
